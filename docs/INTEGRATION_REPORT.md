@@ -40,6 +40,14 @@ No API contract changed; `docs/openapi.json` did not need regeneration. No backe
 | Invalid and duplicate webhooks | PASS | Invalid HMAC returned `401`; two replays of a processed event returned `200` with `duplicate: true`; paid state and receipt dedupe remained unchanged. |
 | CORS allowed and disallowed browser origins | PASS | Browser enquiry from `http://localhost:5500` reached the API; a clean request from `http://127.0.0.1:5500` was blocked, showed the WhatsApp fallback, and was not stored. |
 
+## Quality Gates
+
+- `npm run typecheck`: PASS.
+- `TEST_DATABASE_URL=postgresql://bj:bj@localhost:5433/bebejaik_test npm test`: PASS, 84 tests across 4 files. This is separate from the development database.
+- `npm run build`: PASS.
+- All four frontend pages loaded in the integrated browser with no page or console errors; script sources were checked to exist with `config.js` first.
+- Raw card fields and payment demo/tokenization code are absent from the frontend. The OpenAPI contract was unchanged.
+
 ## Not Verified
 
 - A real Zamvi sandbox or live gateway; the local mock validates only the documented contract.
