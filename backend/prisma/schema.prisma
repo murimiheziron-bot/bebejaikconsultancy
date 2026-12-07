@@ -1,0 +1,325 @@
+// Bebejaik Consulting Systems - database schema.
+// Money is ALWAYS stored as integer minor units (KES 200.00 = 20000). Never floats.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  ACCOUNTANT
+  STAFF
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CONVERTED
+  CLOSED
+  SPAM
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  VOID
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+  EXPIRED
+  ABANDONED
+  NEEDS_REVIEW
+}
+
+enum PaymentSource {
+  ONLINE
+  MANUAL
+}
+
+enum PaymentChannel {
+  CARD
+  MOBILE_MONEY
+  BANK_TRANSFER
+  CASH
+  OTHER
+}
+
+enum OutboxStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum WebhookStatus {
+  RECEIVED
+  PROCESSED
+  IGNORED
+  FAILED
+}
+
+enum TokenPurpose {
+  INVITE
+  PASSWORD_RESET
+}
+
+model AdminUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  name         String
+  passwordHash String?
+  role         AdminRole
+  isActive     Boolean   @default(true)
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions        Session[]
+  tokens          AuthToken[]
+  assignedEnquiry Enquiry[]     @relation("EnquiryAssignee")
+  notes           EnquiryNote[]
+}
+
+model Session {
+  id          String    @id @default(uuid()) @db.Uuid
+  adminUserId String    @db.Uuid
+  tokenHash   String    @unique
+  createdAt   DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  expiresAt   DateTime
+  ip          String?
+  userAgent   String?
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+}
+
+model AuthToken {
+  id          String       @id @default(uuid()) @db.Uuid
+  adminUserId String       @db.Uuid
+  purpose     TokenPurpose
+  tokenHash   String       @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime     @default(now())
+  adminUser   AdminUser    @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+}
+
+model Customer {
+  id         String    @id @default(uuid()) @db.Uuid
+  name       String
+  email      String    @unique
+  phone      String?
+  company    String?
+  address    String?
+  notes      String?
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  enquiries Enquiry[]
+  invoices  Invoice[]
+}
+
+model Enquiry {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  service      String
+  message      String
+  source       String        @default("website")
+  consentAt    DateTime
+  status       EnquiryStatus @default(NEW)
+  assignedToId String?       @db.Uuid
+  followUpAt   DateTime?
+  customerId   String?       @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  assignedTo AdminUser?    @relation("EnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  customer   Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  notes      EnquiryNote[]
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([followUpAt])
+}
+
+model EnquiryNote {
+  id        String    @id @default(uuid()) @db.Uuid
+  enquiryId String    @db.Uuid
+  authorId  String?   @db.Uuid
+  body      String
+  createdAt DateTime  @default(now())
+  enquiry   Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author    AdminUser? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+}
+
+model InvoiceCounter {
+  year Int @id
+  last Int
+}
+
+model Invoice {
+  id              String        @id @default(uuid()) @db.Uuid
+  number          String        @unique
+  customerId      String        @db.Uuid
+  status          InvoiceStatus @default(DRAFT)
+  currency        String        @default("KES")
+  dueDate         DateTime      @db.Date
+  subtotalMinor   Int
+  taxRateBps      Int           @default(0)
+  taxMinor        Int           @default(0)
+  totalMinor      Int
+  paidMinor       Int           @default(0)
+  notes           String?
+  publicTokenHash String?       @unique
+  issuedAt        DateTime?
+  sentAt          DateTime?
+  paidAt          DateTime?
+  voidedAt        DateTime?
+  createdById     String?       @db.Uuid
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  customer Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items    InvoiceItem[]
+  payments Payment[]
+
+  @@index([customerId, dueDate])
+  @@index([status, dueDate])
+  @@index([createdAt])
+}
+
+model InvoiceItem {
+  id             String  @id @default(uuid()) @db.Uuid
+  invoiceId      String  @db.Uuid
+  position       Int
+  description    String
+  quantity       Int
+  unitPriceMinor Int
+  lineTotalMinor Int
+  invoice        Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id                  String         @id @db.Uuid
+  invoiceId           String         @db.Uuid
+  source              PaymentSource
+  channel             PaymentChannel
+  status              PaymentStatus  @default(PENDING)
+  amountMinor         Int
+  currency            String
+  livemode            Boolean?
+  gatewayProvider     String?
+  intentId            String?        @unique
+  idempotencyKey      String?        @unique
+  requestBody         String?
+  gatewayStatus       String?
+  nextActionKind      String?
+  nextActionUrl       String?
+  nextActionMessage   String?
+  failureReason       String?
+  reviewReason        String?
+  reconcileAttempts   Int            @default(0)
+  lastReconciledAt    DateTime?
+  paidAt              DateTime?
+  refundedMinor       Int            @default(0)
+  manualReference     String?
+  recordedById        String?        @db.Uuid
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  invoice Invoice        @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  events  PaymentEvent[]
+
+  @@index([invoiceId])
+  @@index([status, createdAt])
+  @@index([status, lastReconciledAt])
+  @@index([paidAt])
+}
+
+model PaymentEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  paymentId  String   @db.Uuid
+  type       String
+  fromStatus String?
+  toStatus   String?
+  detail     String?
+  createdAt  DateTime @default(now())
+  payment    Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId, createdAt])
+}
+
+model WebhookEvent {
+  id          String        @id @default(uuid()) @db.Uuid
+  eventId     String        @unique
+  type        String
+  deliveryId  String?
+  intentId    String?
+  status      WebhookStatus @default(RECEIVED)
+  attempts    Int           @default(1)
+  error       String?
+  receivedAt  DateTime      @default(now())
+  processedAt DateTime?
+
+  @@index([status, receivedAt])
+}
+
+model EmailOutbox {
+  id            String       @id @default(uuid()) @db.Uuid
+  dedupeKey     String?      @unique
+  toAddress     String
+  subject       String
+  html          String
+  text          String
+  status        OutboxStatus @default(PENDING)
+  attempts      Int          @default(0)
+  nextAttemptAt DateTime     @default(now())
+  lastError     String?
+  sentAt        DateTime?
+  createdAt     DateTime     @default(now())
+
+  @@index([status, nextAttemptAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  actorEmail String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@index([actorId])
+}

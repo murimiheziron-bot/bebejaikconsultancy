@@ -1,0 +1,40 @@
+name: CI
+on:
+  pull_request:
+  push: { branches: [main] }
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: bj, POSTGRES_PASSWORD: bj, POSTGRES_DB: bj_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bj" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://bj:bj@localhost:5432/bj_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+      - run: npx prisma validate
+        env: { DATABASE_URL: "postgresql://bj:bj@localhost:5432/bj_test" }
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: OpenAPI contract is up to date
+        run: |
+          npm run openapi
+          git diff --exit-code ../docs/openapi.json || (echo "docs/openapi.json is stale: run 'npm run openapi' and commit" && exit 1)
+        env:
+          DATABASE_URL: postgresql://bj:bj@localhost:5432/bj_test
+          FRONTEND_URL: http://localhost:5500
+          ADMIN_APP_URL: http://localhost:5173
+          ZAMVI_BASE_URL: https://zamvi.invalid
+          ZAMVI_API_KEY: zp_test_ci
+          ZAMVI_WEBHOOK_SECRET: whsec_ci
+          ZAMVI_PAYMENT_RETURN_URL: http://localhost:5500/public-payment-return
+          EMAIL_FROM: ci@example.com
