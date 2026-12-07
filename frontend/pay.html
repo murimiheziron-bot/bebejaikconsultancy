@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay Invoice | Bebejaik Consulting Systems Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="payments.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+  <script src="pay.js" defer></script>
+</head>
+<body class="payment-page">
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html#top" aria-label="Bebejaik Consulting Systems Limited">
+        <span>BEBEJAIK CONSULTING<br>SYSTEMS LIMITED<small>Plan • Develop • Grow Together with Us</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#pay">Pay Online</a>
+        <a class="btn" href="index.html#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main class="payment-shell" id="invoicePaymentPage">
+    <section class="payment-panel">
+      <span class="eyebrow">Secure invoice payment</span>
+      <h1 id="invoiceHeading">Invoice payment</h1>
+      <p id="invoiceMessage" class="status show info" role="status" aria-live="polite">Loading invoice...</p>
+      <div id="invoiceView" hidden>
+        <dl class="invoice-facts">
+          <div><dt>Invoice</dt><dd id="invoiceNumber"></dd></div>
+          <div><dt>Customer</dt><dd id="invoiceCustomer"></dd></div>
+          <div><dt>Due date</dt><dd id="invoiceDueDate"></dd></div>
+          <div><dt>Status</dt><dd id="invoiceStatus"></dd></div>
+        </dl>
+        <h2 class="invoice-subheading">Invoice details</h2>
+        <ul class="invoice-items" id="invoiceItems"></ul>
+        <div class="invoice-totals">
+          <p><span>Subtotal</span><strong id="invoiceSubtotal"></strong></p>
+          <p><span>Tax</span><strong id="invoiceTax"></strong></p>
+          <p><span>Total</span><strong id="invoiceTotal"></strong></p>
+          <p><span>Amount paid</span><strong id="invoicePaid"></strong></p>
+          <p class="invoice-balance"><span>Balance due</span><strong id="invoiceBalance"></strong></p>
+        </div>
+        <p id="invoiceNotes" class="note" hidden></p>
+        <section class="invoice-company" aria-labelledby="companyHeading">
+          <h2 id="companyHeading" class="invoice-subheading">Payment recipient</h2>
+          <strong id="companyName"></strong>
+          <p id="companyAddress"></p>
+          <a id="companyEmail" hidden></a>
+          <a id="companyPhone" hidden></a>
+        </section>
+        <p id="manualInstructions" class="status show info" hidden></p>
+        <div id="paymentControls" hidden>
+          <label for="mobilePhone">M-PESA phone number</label>
+          <input id="mobilePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678, 0112 345 678 or +254712345678">
+          <div id="turnstilePayment" class="turnstile-slot"></div>
+          <div class="payment-actions">
+            <button class="btn" id="payByCard" type="button">Pay by card</button>
+            <button class="btn green" id="payByMobile" type="button">Pay with M-PESA</button>
+          </div>
+          <button class="btn ghost" id="retryPayment" type="button" hidden>Try again</button>
+          <p id="supportAfterWait" class="note" hidden>Still waiting? You can try again or <a href="index.html#contact">contact support</a>.</p>
+        </div>
+        <p id="paymentStatus" class="status payment-status" role="status" aria-live="polite"><span class="spinner" id="paymentSpinner" aria-hidden="true" hidden></span><span id="paymentStatusText"></span></p>
+      </div>
+      <p class="note">Questions about this invoice? <a href="index.html#contact">Contact us</a> or read our <a href="privacy.html">privacy notice</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="copy">© <span id="yr">2026</span> Bebejaik Consulting Systems Limited. <a href="privacy.html">Privacy Notice</a></div>
+    </div>
+  </footer>
+</body>
+</html>

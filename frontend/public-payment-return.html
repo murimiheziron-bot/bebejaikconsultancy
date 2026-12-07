@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment Status | Bebejaik Consulting Systems Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="payments.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+  <script src="public-payment-return.js" defer></script>
+</head>
+<body class="payment-page">
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html#top" aria-label="Bebejaik Consulting Systems Limited">
+        <span>BEBEJAIK CONSULTING<br>SYSTEMS LIMITED<small>Plan • Develop • Grow Together with Us</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#pay">Pay Online</a>
+        <a class="btn" href="index.html#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main class="payment-shell" id="paymentReturnPage">
+    <section class="payment-panel">
+      <span class="eyebrow">Payment update</span>
+      <h1 id="returnHeading">Checking payment status</h1>
+      <p class="status show info" role="status" aria-live="polite"><span class="spinner" id="returnSpinner" aria-hidden="true"></span><span id="returnMessage">Please wait while we confirm your payment.</span></p>
+      <div class="payment-receipt" id="returnReceipt" hidden>
+        <p>Invoice <strong id="receiptInvoice"></strong></p>
+        <p>Amount <strong id="receiptAmount"></strong></p>
+        <p>Paid at <strong id="receiptPaidAt"></strong></p>
+      </div>
+      <p id="returnPendingHelp" class="note" hidden>Your payment is still pending. You do not need to pay again. You can refresh the status or contact support.</p>
+      <div class="payment-actions">
+        <button class="btn ghost" id="refreshStatus" type="button" hidden>Refresh status</button>
+        <a class="btn" id="returnContact" href="index.html#contact">Contact support</a>
+      </div>
+      <p class="note">For an unsuccessful payment, retry using the payment link in your invoice email.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="copy">© <span id="yr">2026</span> Bebejaik Consulting Systems Limited. <a href="privacy.html">Privacy Notice</a></div>
+    </div>
+  </footer>
+</body>
+</html>

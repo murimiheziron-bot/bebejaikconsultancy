@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="payments.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Bebejaik Consulting Systems Limited","telephone":"+254724850225","email":"benbebejai@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Viewpark Towers, Utalii Lane","addressLocality":"Nairobi","postalCode":"60400","addressCountry":"KE"},"description":"Your Trusted Partner in Business & Technology Solutions"}
 </script>
@@ -175,59 +176,11 @@
 <section id="pay">
   <div class="container">
     <div class="center"><h2>Pay for a Service Online</h2>
-    <p class="lead">Settle an invoice or book a service securely: use an M-Pesa style mobile prompt sent to your phone, or pay by card.</p></div>
-    <div class="pay-wrap">
-      <div>
-        <h4>How it works</h4>
-        <div class="grid" style="margin-top:12px">
-          <div class="card"><h4>📱 Mobile money prompt</h4><p>Enter your phone number. A payment prompt is sent to your phone; confirm it with your PIN. No card needed.</p></div>
-          <div class="card"><h4>💳 Card payment</h4><p>Pay with a Visa or Mastercard debit or credit card.</p></div>
-          <p class="note">Need an invoice or a custom quote first? <a data-wa href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
-        </div>
-      </div>
-      <div class="pay-box">
-        <div class="tabs" role="tablist">
-          <button role="tab" id="tabMobile" aria-selected="true" aria-controls="paneMobile">📱 Mobile Money</button>
-          <button role="tab" id="tabCard" aria-selected="false" aria-controls="paneCard">💳 Card</button>
-        </div>
-        <form id="payForm" novalidate>
-          <div class="pane" style="display:block;padding-bottom:0">
-            <label for="payService">Service / Invoice</label>
-            <select id="payService">
-              <option value="Security Assessment">Security Assessment</option>
-              <option value="Data Protection / ODPC Support">Data Protection / ODPC Support</option>
-              <option value="IT Forensics">IT Forensics</option>
-              <option value="Software Development">Software Development</option>
-              <option value="Training">Training</option>
-              <option value="Funding Proposal Support">Funding Proposal Support</option>
-              <option value="Invoice Payment">Invoice Payment</option>
-            </select>
-            <div class="row2">
-              <div><label for="payRef">Invoice / Reference (optional)</label><input id="payRef" maxlength="30" autocomplete="off"></div>
-              <div><label for="payAmount">Amount (KES)</label><input id="payAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 5000"><div class="field-err" id="errAmount"></div></div>
-            </div>
-          </div>
-          <div class="pane active" id="paneMobile" role="tabpanel" aria-labelledby="tabMobile">
-            <label for="payPhone">Phone number to receive the payment prompt</label>
-            <div class="phone-prefix"><span>+254</span><input id="payPhone" type="tel" inputmode="numeric" placeholder="7XX XXX XXX" autocomplete="tel-national" maxlength="12"></div>
-            <div class="field-err" id="errPhone"></div>
-            <button class="btn green paybtn" type="submit" id="btnMobile">Send Payment Prompt</button>
-            <p class="note" style="margin-top:10px">You will receive a prompt on this phone. Enter your PIN to approve it.</p>
-          </div>
-          <div class="pane" id="paneCard" role="tabpanel" aria-labelledby="tabCard">
-            <label for="cardName">Name on card</label><input id="cardName" autocomplete="cc-name">
-            <label for="cardNumber">Card number</label><input id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23">
-            <div class="row2">
-              <div><label for="cardExp">Expiry (MM/YY)</label><input id="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
-              <div><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" type="password"></div>
-            </div>
-            <div class="field-err" id="errCard"></div>
-            <button class="btn paybtn" type="submit" id="btnCard">Pay by Card</button>
-            <p class="note" style="margin-top:10px">Card details are sent only to your payment provider.</p>
-          </div>
-          <div class="pane" style="display:block;padding-top:0"><div class="status" id="payStatus" role="status" aria-live="polite"></div></div>
-        </form>
-      </div>
+    <p class="lead">Pay an issued invoice using the secure payment link sent to your email. The amount is read from the invoice, and card payments are completed on the payment provider’s hosted page.</p></div>
+    <div class="center" style="margin-top:24px">
+      <a class="btn" href="/pay.html">Open Invoice Payment</a>
+      <p class="note" style="margin-top:12px">Use the link in your invoice email to open your invoice and balance.</p>
+      <p class="note">Need an invoice or a custom quote first? <a data-wa href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
     </div>
   </div>
 </section>
@@ -242,7 +195,7 @@
       <details><summary>What does IT forensics involve?</summary><p>Collecting and preserving digital evidence from computers, phones, servers and networks in a way that keeps it reliable, then analysing it to establish what happened, when and how. You receive a clear report suitable for management, regulators or legal proceedings.</p></details>
       <details><summary>Do we need this if we already have antivirus and a firewall?</summary><p>They are necessary but not sufficient. Modern attacks routinely bypass both through phishing, stolen credentials and unpatched systems. A programme adds monitoring, hardening, training and a response plan.</p></details>
       <details><summary>How much do your services cost?</summary><p>Pricing depends on the size of your environment and the scope of work. <a data-wa href="#" target="_blank" rel="noopener">Message us on WhatsApp</a> or use the contact form for a quote.</p></details>
-      <details><summary>Is it safe to pay online here?</summary><p>Mobile-money payments are approved on your own phone with your PIN. Card details are entered only into your payment provider’s secure fields and are never stored on this site.</p></details>
+      <details><summary>Is it safe to pay online here?</summary><p>Mobile-money payments are approved on your own phone with your PIN. Card payments redirect to the payment provider’s hosted checkout; this site never collects card details.</p></details>
       <details><summary>How do we get started?</summary><p>Start with a free security assessment. We review your current environment, identify your highest-priority exposures and tell you what we would do first.</p></details>
     </div>
   </div>
@@ -252,15 +205,18 @@
 <section id="contact">
   <div class="container" style="max-width:820px">
     <div class="center"><h2>Find Out If Your Cybersecurity Programme Is Actually Working</h2>
-    <p>Tell us a little about your organisation. Your message opens in WhatsApp so we can reply quickly.</p></div>
-    <form id="contactForm" novalidate style="margin-top:20px">
-      <div class="row2"><div><label for="cName">Full name</label><input id="cName" required></div><div><label for="cCompany">Company name</label><input id="cCompany"></div></div>
-      <div class="row2"><div><label for="cEmail">Email</label><input id="cEmail" type="email"></div><div><label for="cPhone">Phone</label><input id="cPhone" type="tel"></div></div>
+    <p>Tell us a little about your organisation and we’ll follow up by email or phone.</p></div>
+    <form id="contactForm" style="margin-top:20px">
+      <div class="row2"><div><label for="cName">Full name</label><input id="cName" name="name" required minlength="2" maxlength="120" autocomplete="name"></div><div><label for="cCompany">Company name</label><input id="cCompany" name="company" maxlength="160" autocomplete="organization"></div></div>
+      <div class="row2"><div><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" required maxlength="254" autocomplete="email"></div><div><label for="cPhone">Phone</label><input id="cPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div></div>
       <label for="cNeed">Service of interest</label>
       <select id="cNeed"><option>Security Assessment</option><option>Data Protection (DPA / ODPC)</option><option>Information Security</option><option>IT Forensics</option><option>Tracking &amp; Surveillance</option><option>Cloud &amp; Virtualisation</option><option>AI / Blockchain</option><option>Software Development</option><option>Project Writing &amp; Training</option><option>Funding Proposal Support</option></select>
-      <label for="cMsg">Question / pain point</label><textarea id="cMsg" rows="4"></textarea>
-      <div class="field-err" id="errContact"></div>
-      <div class="cta-row"><button class="btn wa" type="submit">💬 Send via WhatsApp</button><a class="btn ghost" id="mailBtn" href="mailto:benbebejai@gmail.com">Email Us Instead</a></div>
+      <label for="cMsg">Question / pain point</label><textarea id="cMsg" name="message" rows="4" required minlength="10" maxlength="4000"></textarea>
+      <div class="consent-row"><input id="cConsent" type="checkbox" required><div><label for="cConsent">I agree that Bebejaik Consulting Systems Limited may use these details to respond to my enquiry.</label> <a href="/privacy.html" target="_blank" rel="noopener">Read the privacy notice</a>.</div></div>
+      <label class="honeypot" aria-hidden="true" hidden>Leave this field empty<input id="cWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+      <div id="turnstileContact" class="turnstile-slot"></div>
+      <div class="field-err" id="errContact" role="status" aria-live="polite"></div>
+      <div class="cta-row"><button class="btn" type="submit" id="submitEnquiry">Send Enquiry</button><a class="btn wa" id="whatsappEnquiry" href="#" target="_blank" rel="noopener">WhatsApp Instead</a><a class="btn wa" id="whatsappFallback" href="#" target="_blank" rel="noopener" hidden>Send enquiry via WhatsApp</a><a class="btn ghost" href="mailto:benbebejai@gmail.com">Email Us</a></div>
     </form>
   </div>
 </section>
@@ -274,7 +230,7 @@
       <div><h5>COMPANY</h5><a href="#framework">Security Framework</a><a href="#why">Why Us</a><a href="#pay">Pay Online</a><a href="#faq">FAQ</a></div>
       <div><h5>CONTACT</h5><a href="tel:+254724850225">+254 724 850225</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:benbebejai@gmail.com">benbebejai@gmail.com</a></div>
     </div>
-    <div class="copy">© <span id="yr">2026</span> Bebejaik Consulting Systems Limited. All rights reserved. · Your Success, Our Priority</div>
+    <div class="copy">© <span id="yr">2026</span> Bebejaik Consulting Systems Limited. All rights reserved. · <a href="/privacy.html">Privacy Notice</a> · Your Success, Our Priority</div>
   </div>
 </footer>
 
@@ -283,6 +239,7 @@
   <span>Chat on WhatsApp</span>
 </a>
 <button class="to-top" id="toTop" aria-label="Scroll to top">↑</button>
-<script src="scripts.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
