@@ -8,3 +8,4 @@ src/generated/
 backups/
 *.log
 .DS_Store
+*Zone.Identifier
