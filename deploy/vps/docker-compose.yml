@@ -1,0 +1,50 @@
+# VPS deployment (Ubuntu + Docker). Usage:
+#   cp .env.example .env   # fill in secrets (see ../../backend/.env.example) + POSTGRES_PASSWORD + API_DOMAIN
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bebejaik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: bebejaik
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U bebejaik"], interval: 10s, timeout: 5s, retries: 10 }
+    # NOT published to the host: only the api container can reach it.
+
+  api:
+    build: ../../backend
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://bebejaik:${POSTGRES_PASSWORD}@db:5432/bebejaik
+      PORT: "8080"
+    expose: ["8080"]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    environment: { API_DOMAIN: "${API_DOMAIN:?set API_DOMAIN}" }
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy_data:/data, caddy_config:/config]
+
+  backup:   # nightly compressed dump, 14 days retained. COPY THESE OFF THE SERVER too (object storage / another host).
+    image: postgres:16
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment: { PGPASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [./backups:/backups]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -h db -U bebejaik bebejaik | gzip > /backups/bebejaik-$$(date +%F).sql.gz
+          find /backups -name '*.sql.gz' -mtime +14 -delete
+          sleep 86400
+        done
+
+volumes: { pgdata: {}, caddy_data: {}, caddy_config: {} }
