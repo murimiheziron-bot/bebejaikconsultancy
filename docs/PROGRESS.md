@@ -5,6 +5,7 @@
 - [x] Auth: login/logout/me, sessions, lockout, invite + reset by email, change password, RBAC (4 roles), CSRF origin check, audit logs
 - [x] Administrators management
 - [x] Enquiries: public intake (consent, honeypot, Turnstile, rate limit), admin triage, notes, follow-ups, convert to customer, email alert
+- [x] Static frontend: public enquiry form, privacy notice, invoice-token payment page, hosted card redirect, M-PESA polling, and payment return page
 - [x] Customers (CRUD/archive/search)
 - [x] Invoices: numbering, VAT maths, draft/edit/issue/send/void, offline payments, public token view, overdue, emails
 - [x] Payments: Zamvi client, card redirect + M-PESA STK flow, state machine, idempotency, reconciliation (on-demand, on-poll, scheduled), signed webhooks, kill switch, admin resolve/record-refund, event history
@@ -14,7 +15,6 @@
 
 ## Pending (next modules)
 - [ ] **React admin dashboard** (contract ready: `docs/openapi.json`)
-- [ ] **Frontend changes** (docs/FRONTEND_INTEGRATION.md): fix `scripts.js`, enquiry form, invoice pay page, return page, remove raw card inputs, privacy notice
 - [ ] Gateway refunds (needs the refund contract) - bookkeeping version exists
 - [ ] Admin 2FA (TOTP), invoice PDF generation, overdue reminder emails, data-subject export/erasure tooling
 - [ ] Load/penetration testing; automated restore drill
