@@ -118,6 +118,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:56px 0 24px;font-size:.93rem
 footer h5{color:#fff} footer a{color:#cbd5e1;text-decoration:none;display:block;padding:3px 0} footer a:hover{color:var(--accent)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:.82rem}
+.copy a{display:inline;padding:0}
 
 /* floating WhatsApp */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--wa);color:#073b1c;text-decoration:none;font-family:'Montserrat';font-weight:700;font-size:.9rem;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}

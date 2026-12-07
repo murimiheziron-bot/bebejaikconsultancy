@@ -1,0 +1,44 @@
+[hidden] { display: none !important; }
+
+.payment-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--soft); }
+.payment-shell { width: min(860px, 100% - 32px); margin: 0 auto; padding: 40px 0; flex: 1; }
+.payment-back { display: inline-block; margin-bottom: 18px; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+.payment-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 5vw, 40px); box-shadow: var(--shadow); }
+.payment-panel h1 { font-size: 1.8rem; }
+.payment-panel .eyebrow { margin-bottom: 12px; }
+.invoice-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 22px 0; }
+.invoice-facts div { min-width: 0; }
+.invoice-facts dt { color: var(--muted); font-size: .82rem; }
+.invoice-facts dd { margin: 2px 0 0; color: var(--primary-dark); font-weight: 600; overflow-wrap: anywhere; }
+.invoice-items { list-style: none; padding: 0; margin: 18px 0; border-top: 1px solid var(--line); }
+.invoice-items li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.invoice-item-name { min-width: 0; }
+.invoice-item-amount { white-space: nowrap; font-weight: 600; }
+.invoice-totals { border-top: 1px solid var(--line); padding-top: 14px; }
+.invoice-totals p { display: flex; justify-content: space-between; gap: 16px; margin: 7px 0; }
+.invoice-balance { color: var(--primary-dark); font-size: 1.15rem; font-weight: 700; }
+.invoice-subheading { margin-top: 24px; font-size: 1rem; }
+.invoice-company { margin-top: 22px; padding-top: 2px; border-top: 1px solid var(--line); }
+.invoice-company p { margin: 6px 0; }
+.invoice-company a { display: block; }
+.payment-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.payment-actions .btn { flex: 1 1 200px; justify-content: center; }
+.payment-status { margin-top: 18px; }
+.payment-receipt { margin-top: 18px; padding: 16px; background: var(--soft); border-radius: 4px; }
+.payment-receipt p:last-child { margin-bottom: 0; }
+.turnstile-slot { margin-top: 14px; }
+.consent-row { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; line-height: 1.45; }
+.consent-row label { display: inline; margin: 0; font: inherit; color: inherit; }
+.consent-row input { flex: 0 0 auto; width: 18px; height: 18px; margin: 3px 0 0; }
+.honeypot { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.spinner { display: inline-block; width: 16px; height: 16px; margin-right: 9px; vertical-align: -3px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.copy a { display: inline; padding: 0; }
+
+@media (max-width: 600px) {
+  .payment-shell { padding: 22px 0; }
+  .invoice-facts { grid-template-columns: 1fr; gap: 8px; }
+  .invoice-items li { gap: 10px; }
+  .payment-actions { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
