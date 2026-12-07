@@ -27,6 +27,7 @@ npx prisma migrate deploy         # applies prisma/migrations
 npm run create-admin -- --email you@company.com --name "Your Name"   # prints a one-time set-password link
 npm run dev                       # http://localhost:8080  (API docs: http://localhost:8080/docs)
 ```
+
 Serve `frontend/` with Live Server at `http://localhost:5500`. The mock gateway workflow and E2E results are documented in `docs/INTEGRATION_REPORT.md`.
 
 Tests (need a PostgreSQL; they build their own schema from the migration files and wipe the DB they point at - use a dedicated one):

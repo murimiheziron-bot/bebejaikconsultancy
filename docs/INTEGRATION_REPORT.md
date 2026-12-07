@@ -29,16 +29,16 @@ No API contract changed; `docs/openapi.json` did not need regeneration. No backe
 
 ## Scenario Results
 
-| Scenario | Result | Evidence |
-|---|---|---|
-| Website enquiry is stored and visible to admin; console notification is processed | PASS | Real browser submission appeared in `GET /v1/admin/enquiries`; matching `EmailOutbox` item was `SENT` with console provider configured. |
-| Missing consent rejected; filled honeypot not stored | PASS | Missing consent returned `400 VALIDATION_ERROR`; honeypot returned the generic accepted response and created no row. |
-| Card hosted checkout, signed approval, pending then paid return, invoice paid and one receipt | PASS | Mock checkout redirected without card fields; return page showed pending before approval and paid afterward. Invoice transitioned to `PAID`; receipt outbox dedupe key had one `SENT` row. |
-| M-PESA waiting, approval, cancellation, retry | PASS | `01` and `07` mobile formats reached waiting state; approval became paid; cancellation displayed cancelled plus retry/support, and retry then approved successfully. |
-| Forged `status=paid&success=true` query | PASS | Return page without a valid `p` displayed unavailable and no receipt; it reads only the validated payment ID and API status. |
-| Kill switch disabled | PASS | After restart with payments disabled, the invoice page showed manual instructions and hid both pay buttons. Backend was restored to mock-enabled mode afterward. |
-| Invalid and duplicate webhooks | PASS | Invalid HMAC returned `401`; two replays of a processed event returned `200` with `duplicate: true`; paid state and receipt dedupe remained unchanged. |
-| CORS allowed and disallowed browser origins | PASS | Browser enquiry from `http://localhost:5500` reached the API; a clean request from `http://127.0.0.1:5500` was blocked, showed the WhatsApp fallback, and was not stored. |
+| Scenario                                                                                      | Result | Evidence                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Website enquiry is stored and visible to admin; console notification is processed             | PASS   | Real browser submission appeared in `GET /v1/admin/enquiries`; matching `EmailOutbox` item was `SENT` with console provider configured.                                                    |
+| Missing consent rejected; filled honeypot not stored                                          | PASS   | Missing consent returned `400 VALIDATION_ERROR`; honeypot returned the generic accepted response and created no row.                                                                       |
+| Card hosted checkout, signed approval, pending then paid return, invoice paid and one receipt | PASS   | Mock checkout redirected without card fields; return page showed pending before approval and paid afterward. Invoice transitioned to `PAID`; receipt outbox dedupe key had one `SENT` row. |
+| M-PESA waiting, approval, cancellation, retry                                                 | PASS   | `01` and `07` mobile formats reached waiting state; approval became paid; cancellation displayed cancelled plus retry/support, and retry then approved successfully.                       |
+| Forged `status=paid&success=true` query                                                       | PASS   | Return page without a valid `p` displayed unavailable and no receipt; it reads only the validated payment ID and API status.                                                               |
+| Kill switch disabled                                                                          | PASS   | After restart with payments disabled, the invoice page showed manual instructions and hid both pay buttons. Backend was restored to mock-enabled mode afterward.                           |
+| Invalid and duplicate webhooks                                                                | PASS   | Invalid HMAC returned `401`; two replays of a processed event returned `200` with `duplicate: true`; paid state and receipt dedupe remained unchanged.                                     |
+| CORS allowed and disallowed browser origins                                                   | PASS   | Browser enquiry from `http://localhost:5500` reached the API; a clean request from `http://127.0.0.1:5500` was blocked, showed the WhatsApp fallback, and was not stored.                  |
 
 ## Quality Gates
 
