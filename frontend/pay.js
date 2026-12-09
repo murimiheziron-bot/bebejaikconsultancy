@@ -210,7 +210,7 @@
   mountTurnstile(byId("turnstilePayment"));
 
   if (!token) {
-    setMessage("invoiceMessage", "This payment link is invalid or has been replaced. Please contact us.", "err");
+    setMessage("invoiceMessage", "No invoice was selected. Payment links are available after an invoice has been created and issued. Please contact us or open the link in your invoice email.", "err");
   } else {
     request("/v1/public/invoices/" + encodeURIComponent(token))
       .then(renderInvoice)
